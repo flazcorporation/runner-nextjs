@@ -2,16 +2,6 @@ name: Build & Deploy to FlazHost
 
 # Build image di GitHub Actions, push ke Harbor (registry.flazhost.com),
 # lalu deploy ke CapRover dengan menarik image tersebut.
-#
-# Secret/variable yang dibutuhkan:
-#   Org-level  (flazcorporation):
-#     secret HARBOR_USERNAME   - robot account Harbor
-#     secret HARBOR_PASSWORD   - token robot account
-#     secret CAPROVER_SERVER   - https://captain.apps.flazhost.com
-#     var    HARBOR_PROJECT    - paas
-#   Repo-level (di-set otomatis oleh FlazHost saat provisioning):
-#     secret CAPROVER_APP_TOKEN - app token CapRover
-#     var    CAPROVER_APP       - nama app di CapRover
 
 on:
   push:
@@ -40,11 +30,11 @@ jobs:
         with:
           context: .
           push: true
+          provenance: false
+          sbom: false
           tags: |
             registry.flazhost.com/${{ vars.HARBOR_PROJECT }}/${{ github.event.repository.name }}:${{ github.sha }}
             registry.flazhost.com/${{ vars.HARBOR_PROJECT }}/${{ github.event.repository.name }}:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
 
       - name: Deploy to CapRover
         uses: caprover/deploy-from-github@v1.1.2
