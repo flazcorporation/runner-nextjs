@@ -10,7 +10,7 @@ export default function Home() {
           otomatis.
         </p>
         <div className="meta">
-          Powered by FlazHost PaaS
+          Powered by FlazHost Runner
         </div>
       </div>
     </main>
